@@ -151,7 +151,7 @@ func (d *Dispatcher) Send(ctx context.Context, msg sdk.Notification) error {
 	// delivered, so a rate-limited or failed send can be retried (#613).
 	claim, ok := d.claimDedup(key)
 	if !ok {
-		slog.DebugContext(ctx, "notify: suppressed duplicate", "key", key)
+		slog.DebugContext(ctx, "notify: suppressed duplicate")
 		return nil
 	}
 
